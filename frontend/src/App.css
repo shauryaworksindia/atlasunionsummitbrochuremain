@@ -1,0 +1,1516 @@
+/* ============ ATLAS UNION SUMMIT 2026 — CINEMATIC CSS ============ */
+
+/* ---- Keyframes ---- */
+@keyframes atlas-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes atlas-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+@keyframes atlas-glitch {
+    0%,
+    100% {
+        transform: translate(0);
+        text-shadow:
+            0 0 0 transparent,
+            0 0 0 transparent;
+    }
+    20% {
+        transform: translate(-1px, 1px);
+        text-shadow:
+            -1px 0 #ff3b30,
+            1px 0 #00d1ff;
+    }
+    40% {
+        transform: translate(1px, -1px);
+        text-shadow:
+            1px 0 #a100ff,
+            -1px 0 #00d1ff;
+    }
+    60% {
+        transform: translate(-1px, -1px);
+        text-shadow:
+            -1px 0 #ff3b30,
+            1px 0 #d4af37;
+    }
+    80% {
+        transform: translate(1px, 1px);
+        text-shadow:
+            1px 0 #00d1ff,
+            -1px 0 #a100ff;
+    }
+}
+@keyframes atlas-redline-pulse {
+    0%,
+    100% {
+        box-shadow:
+            0 0 0 0 rgba(255, 59, 48, 0.6),
+            0 0 20px rgba(255, 59, 48, 0.15);
+    }
+    50% {
+        box-shadow:
+            0 0 0 6px rgba(255, 59, 48, 0),
+            0 0 30px rgba(255, 59, 48, 0.45);
+    }
+}
+@keyframes atlas-scanline {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 0 100%;
+    }
+}
+@keyframes atlas-marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+@keyframes atlas-marquee-slow {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+@keyframes atlas-orbit {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+@keyframes atlas-float {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(2deg);
+    }
+}
+@keyframes atlas-spark {
+    0%,
+    100% {
+        opacity: 0.2;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+@keyframes atlas-blink {
+    0%,
+    49% {
+        opacity: 1;
+    }
+    50%,
+    100% {
+        opacity: 0.2;
+    }
+}
+@keyframes atlas-flash {
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 0.9;
+    }
+}
+@keyframes atlas-typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+@keyframes atlas-loader-bar {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+@keyframes atlas-fade-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+@keyframes atlas-shine {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+@keyframes atlas-grid-pan {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 80px 80px;
+    }
+}
+
+/* ---- Utility classes ---- */
+.atlas-glitch {
+    animation: atlas-glitch 5s infinite;
+}
+.atlas-glitch-hover:hover {
+    animation: atlas-glitch 0.4s 1;
+}
+.atlas-blink {
+    animation: atlas-blink 1.4s steps(2, end) infinite;
+}
+.atlas-flash {
+    animation: atlas-flash 1.6s ease-in-out infinite;
+}
+.atlas-redline-pulse {
+    animation: atlas-redline-pulse 2s infinite;
+}
+.atlas-float {
+    animation: atlas-float 7s ease-in-out infinite;
+}
+.atlas-spark {
+    animation: atlas-spark 1.8s ease-in-out infinite;
+}
+.atlas-orbit {
+    animation: atlas-orbit 30s linear infinite;
+}
+.atlas-marquee-track {
+    animation: atlas-marquee 30s linear infinite;
+}
+.atlas-marquee-slow {
+    animation: atlas-marquee-slow 60s linear infinite;
+}
+
+/* ---- Reveal on scroll ---- */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---- Backgrounds / overlays ---- */
+.atlas-grid {
+    background-image:
+        linear-gradient(rgba(0, 209, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 209, 255, 0.08) 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: atlas-grid-pan 20s linear infinite;
+}
+.atlas-grid-gold {
+    background-image:
+        linear-gradient(rgba(212, 175, 55, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+.atlas-grid-red {
+    background-image:
+        linear-gradient(rgba(255, 59, 48, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 59, 48, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+.atlas-scanlines {
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    pointer-events: none;
+}
+.atlas-noise {
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.15 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+}
+.atlas-vignette {
+    background: radial-gradient(
+        ellipse at center,
+        transparent 40%,
+        rgba(9, 9, 9, 0.85) 100%
+    );
+    pointer-events: none;
+}
+
+/* ---- Character image treatment (CRITICAL) ---- */
+.atlas-character {
+    mix-blend-mode: lighten;
+    -webkit-mask-image: radial-gradient(
+        ellipse at center,
+        black 45%,
+        transparent 78%
+    );
+    mask-image: radial-gradient(
+        ellipse at center,
+        black 45%,
+        transparent 78%
+    );
+    filter: contrast(1.05) saturate(1.1);
+}
+.atlas-character-screen {
+    mix-blend-mode: screen;
+    -webkit-mask-image: radial-gradient(
+        ellipse at center,
+        black 42%,
+        transparent 80%
+    );
+    mask-image: radial-gradient(
+        ellipse at center,
+        black 42%,
+        transparent 80%
+    );
+}
+.atlas-character-soft {
+    -webkit-mask-image: radial-gradient(
+        ellipse at center,
+        black 52%,
+        transparent 88%
+    );
+    mask-image: radial-gradient(
+        ellipse at center,
+        black 52%,
+        transparent 88%
+    );
+    mix-blend-mode: screen;
+}
+.glow-purple {
+    filter: drop-shadow(0 0 30px rgba(161, 0, 255, 0.55))
+        drop-shadow(0 0 80px rgba(161, 0, 255, 0.35));
+}
+.glow-blue {
+    filter: drop-shadow(0 0 30px rgba(0, 209, 255, 0.55))
+        drop-shadow(0 0 80px rgba(0, 209, 255, 0.35));
+}
+.glow-red {
+    filter: drop-shadow(0 0 30px rgba(255, 59, 48, 0.55))
+        drop-shadow(0 0 80px rgba(255, 59, 48, 0.35));
+}
+.glow-gold {
+    filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.5))
+        drop-shadow(0 0 80px rgba(212, 175, 55, 0.3));
+}
+
+/* ---- HUD corners ---- */
+.hud-corners::before,
+.hud-corners::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: currentColor;
+}
+.hud-corners::before {
+    top: 8px;
+    left: 8px;
+    border-top: 1px solid;
+    border-left: 1px solid;
+}
+.hud-corners::after {
+    bottom: 8px;
+    right: 8px;
+    border-bottom: 1px solid;
+    border-right: 1px solid;
+}
+
+/* ---- Buttons ---- */
+.btn-atlas {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    border: 1px solid;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 48px;
+}
+@media (min-width: 768px) {
+    .btn-atlas {
+        padding: 14px 28px;
+        font-size: 13px;
+        letter-spacing: 0.18em;
+    }
+}
+.btn-atlas::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.18) 50%,
+        transparent 70%
+    );
+    background-size: 200% 100%;
+    background-position: -200% 0;
+    transition: background-position 0.6s ease;
+    z-index: -1;
+}
+.btn-atlas:hover::before {
+    background-position: 200% 0;
+}
+.btn-atlas-gold {
+    background: #d4af37;
+    color: #090909;
+    border-color: #d4af37;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+}
+.btn-atlas-gold:hover {
+    background: #f5f5f5;
+    color: #090909;
+    box-shadow: 0 0 50px rgba(212, 175, 55, 0.65);
+    transform: translateY(-2px);
+}
+.btn-atlas-blue {
+    background: transparent;
+    color: #00d1ff;
+    border-color: #00d1ff;
+    box-shadow: 0 0 18px rgba(0, 209, 255, 0.25);
+}
+.btn-atlas-blue:hover {
+    background: #00d1ff;
+    color: #090909;
+    box-shadow: 0 0 45px rgba(0, 209, 255, 0.6);
+    transform: translateY(-2px);
+}
+.btn-atlas-red {
+    background: rgba(255, 59, 48, 0.08);
+    color: #ff3b30;
+    border-color: #ff3b30;
+}
+.btn-atlas-red:hover {
+    background: #ff3b30;
+    color: #090909;
+}
+.btn-atlas-ghost {
+    background: transparent;
+    color: #f5f5f5;
+    border-color: rgba(255, 255, 255, 0.25);
+}
+.btn-atlas-ghost:hover {
+    border-color: #f5f5f5;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* ---- Cards / tactical surfaces ---- */
+.tactical-card {
+    position: relative;
+    background:
+        linear-gradient(180deg, rgba(17, 17, 17, 0.9), rgba(9, 9, 9, 0.9)),
+        radial-gradient(
+            ellipse at top,
+            rgba(0, 209, 255, 0.06),
+            transparent 60%
+        );
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+.tactical-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 209, 255, 0.5);
+    box-shadow: 0 20px 60px -20px rgba(0, 209, 255, 0.25);
+}
+.tactical-card-gold:hover {
+    border-color: rgba(212, 175, 55, 0.55);
+    box-shadow: 0 20px 60px -20px rgba(212, 175, 55, 0.3);
+}
+.tactical-card-red:hover {
+    border-color: rgba(255, 59, 48, 0.6);
+    box-shadow: 0 20px 60px -20px rgba(255, 59, 48, 0.3);
+}
+.tactical-card-purple:hover {
+    border-color: rgba(161, 0, 255, 0.6);
+    box-shadow: 0 20px 60px -20px rgba(161, 0, 255, 0.3);
+}
+
+/* ---- Text effects ---- */
+/* Stroke text with subtle fill so it stays readable across all sizes */
+.text-stroke {
+    -webkit-text-stroke: 1px rgba(245, 245, 245, 0.95);
+    color: rgba(245, 245, 245, 0.06);
+    text-shadow:
+        0 0 18px rgba(245, 245, 245, 0.18),
+        0 0 50px rgba(161, 0, 255, 0.18);
+}
+.text-stroke-gold {
+    -webkit-text-stroke: 1px #d4af37;
+    color: rgba(212, 175, 55, 0.1);
+    text-shadow: 0 0 30px rgba(212, 175, 55, 0.35);
+}
+.text-stroke-red {
+    -webkit-text-stroke: 1px #ff3b30;
+    color: rgba(255, 59, 48, 0.12);
+    text-shadow: 0 0 24px rgba(255, 59, 48, 0.45);
+}
+@media (min-width: 768px) {
+    .text-stroke {
+        -webkit-text-stroke-width: 1.5px;
+        color: rgba(245, 245, 245, 0.04);
+    }
+    .text-stroke-gold {
+        -webkit-text-stroke-width: 1.5px;
+        color: rgba(212, 175, 55, 0.06);
+    }
+    .text-stroke-red {
+        -webkit-text-stroke-width: 1.5px;
+        color: rgba(255, 59, 48, 0.08);
+    }
+}
+.text-gradient-prime {
+    background: linear-gradient(135deg, #d4af37 0%, #a100ff 50%, #00d1ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+.text-gradient-red {
+    background: linear-gradient(135deg, #ff3b30 0%, #d4af37 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.text-gradient-cyber {
+    background: linear-gradient(135deg, #00d1ff 0%, #a100ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ---- Hero soundwave ---- */
+.soundwave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 24px;
+}
+.soundwave span {
+    width: 2px;
+    background: linear-gradient(180deg, #00d1ff, #a100ff);
+    animation: atlas-spark 1.2s ease-in-out infinite;
+    border-radius: 2px;
+}
+.soundwave span:nth-child(1) {
+    height: 40%;
+    animation-delay: 0s;
+}
+.soundwave span:nth-child(2) {
+    height: 70%;
+    animation-delay: 0.15s;
+}
+.soundwave span:nth-child(3) {
+    height: 100%;
+    animation-delay: 0.3s;
+}
+.soundwave span:nth-child(4) {
+    height: 60%;
+    animation-delay: 0.45s;
+}
+.soundwave span:nth-child(5) {
+    height: 90%;
+    animation-delay: 0.6s;
+}
+.soundwave span:nth-child(6) {
+    height: 50%;
+    animation-delay: 0.75s;
+}
+.soundwave span:nth-child(7) {
+    height: 80%;
+    animation-delay: 0.9s;
+}
+.soundwave span:nth-child(8) {
+    height: 35%;
+    animation-delay: 1.05s;
+}
+
+/* ---- Loading screen fade ---- */
+.atlas-loader-fadeout {
+    animation: atlas-fade-out 0.6s ease forwards 2.4s;
+}
+.atlas-loader-bar {
+    animation: atlas-loader-bar 2s ease-out forwards;
+}
+
+/* ---- Holographic dashboards ---- */
+.holo-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 209, 255, 0.25);
+    box-shadow:
+        inset 0 0 30px rgba(0, 209, 255, 0.08),
+        0 0 30px rgba(0, 209, 255, 0.15);
+}
+.holo-cross {
+    position: absolute;
+    color: rgba(0, 209, 255, 0.5);
+    animation: atlas-blink 1.6s steps(2, end) infinite;
+}
+
+/* ---- Tactical stamp ---- */
+.tactical-stamp {
+    border: 1.5px solid currentColor;
+    padding: 4px 12px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ---- Tighter section padding on mobile, generous on desktop ---- */
+.atlas-section {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+}
+@media (min-width: 768px) {
+    .atlas-section {
+        padding-top: 7rem;
+        padding-bottom: 7rem;
+    }
+}
+@media (min-width: 1024px) {
+    .atlas-section {
+        padding-top: 8rem;
+        padding-bottom: 8rem;
+    }
+}
+
+/* ============================================================
+   SCROLL-MORPH FIELD — cinematic cubes that assemble/disassemble
+   as the user travels through the Atlas operating system.
+   Driven by a single CSS variable --scroll (0..1) updated via rAF.
+   All animation lives on the GPU compositor (transform + opacity).
+   ============================================================ */
+@property --scroll {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+}
+
+:root {
+    --scroll: 0;
+    --morph-c: rgba(0, 209, 255, 0.55);
+    --morph-glow: rgba(0, 209, 255, 0.3);
+}
+
+.scroll-morph-field {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+    perspective: 1400px;
+    contain: layout style paint;
+    transition:
+        --morph-c 1.2s ease,
+        --morph-glow 1.2s ease;
+}
+.scroll-morph-field.tint-purple {
+    --morph-c: rgba(161, 0, 255, 0.55);
+    --morph-glow: rgba(161, 0, 255, 0.3);
+}
+.scroll-morph-field.tint-gold {
+    --morph-c: rgba(212, 175, 55, 0.55);
+    --morph-glow: rgba(212, 175, 55, 0.3);
+}
+.scroll-morph-field.tint-red {
+    --morph-c: rgba(255, 59, 48, 0.55);
+    --morph-glow: rgba(255, 59, 48, 0.3);
+}
+.scroll-morph-field.tint-cyan {
+    --morph-c: rgba(0, 209, 255, 0.55);
+    --morph-glow: rgba(0, 209, 255, 0.3);
+}
+
+.morph-cube {
+    position: absolute;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}
+.morph-cube .mface {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--morph-c);
+    box-shadow: inset 0 0 14px var(--morph-glow);
+    background: rgba(0, 0, 0, 0.06);
+    transition:
+        border-color 1.2s ease,
+        box-shadow 1.2s ease;
+}
+.morph-cube .mface.front {
+    transform: translateZ(var(--half));
+}
+.morph-cube .mface.back {
+    transform: rotateY(180deg) translateZ(var(--half));
+}
+.morph-cube .mface.left {
+    transform: rotateY(-90deg) translateZ(var(--half));
+}
+.morph-cube .mface.right {
+    transform: rotateY(90deg) translateZ(var(--half));
+}
+.morph-cube .mface.top {
+    transform: rotateX(90deg) translateZ(var(--half));
+}
+.morph-cube .mface.bottom {
+    transform: rotateX(-90deg) translateZ(var(--half));
+}
+
+/* Each cube has a unique base position + scroll-driven transform.
+   Math: anchor pos + (scroll * delta). Combined rotation & scale
+   creates the "assemble/disassemble" effect across full scroll. */
+
+.morph-cube-1 {
+    --half: 40px;
+    width: 80px;
+    height: 80px;
+    top: 14vh;
+    left: 6vw;
+    transform: translate3d(
+            calc(var(--scroll) * 18vw),
+            calc(var(--scroll) * -10vh),
+            0
+        )
+        rotateX(calc(var(--scroll) * 540deg))
+        rotateY(calc(var(--scroll) * 720deg))
+        scale(calc(0.6 + var(--scroll) * 1.4));
+    opacity: calc(0.55 - var(--scroll) * 0.2);
+}
+.morph-cube-2 {
+    --half: 30px;
+    width: 60px;
+    height: 60px;
+    top: 28vh;
+    right: 10vw;
+    transform: translate3d(
+            calc(var(--scroll) * -22vw),
+            calc(var(--scroll) * 22vh),
+            0
+        )
+        rotateX(calc(var(--scroll) * -420deg))
+        rotateY(calc(var(--scroll) * 360deg))
+        rotateZ(calc(var(--scroll) * 180deg))
+        scale(calc(1.2 - var(--scroll) * 0.6));
+    opacity: 0.55;
+}
+.morph-cube-3 {
+    --half: 50px;
+    width: 100px;
+    height: 100px;
+    top: 60vh;
+    left: 18vw;
+    transform: translate3d(
+            calc(var(--scroll) * 8vw),
+            calc(var(--scroll) * -52vh),
+            0
+        )
+        rotateX(calc(var(--scroll) * 360deg))
+        rotateY(calc(var(--scroll) * -540deg))
+        scale(calc(0.4 + var(--scroll) * 1.8));
+    opacity: calc(0.3 + var(--scroll) * 0.3);
+}
+.morph-cube-4 {
+    --half: 20px;
+    width: 40px;
+    height: 40px;
+    top: 80vh;
+    right: 22vw;
+    transform: translate3d(
+            calc(var(--scroll) * -12vw),
+            calc(var(--scroll) * -64vh),
+            0
+        )
+        rotateX(calc(var(--scroll) * 720deg))
+        rotateY(calc(var(--scroll) * 360deg))
+        scale(calc(1 + var(--scroll) * 0.8));
+    opacity: 0.6;
+}
+.morph-cube-5 {
+    --half: 35px;
+    width: 70px;
+    height: 70px;
+    top: 50vh;
+    right: 6vw;
+    transform: translate3d(
+            calc(var(--scroll) * 5vw),
+            calc(var(--scroll) * 18vh),
+            0
+        )
+        rotateX(calc(var(--scroll) * -360deg))
+        rotateY(calc(var(--scroll) * 720deg))
+        rotateZ(calc(var(--scroll) * -180deg))
+        scale(calc(0.8 + var(--scroll) * 0.6));
+    opacity: 0.5;
+}
+.morph-cube-6 {
+    --half: 25px;
+    width: 50px;
+    height: 50px;
+    top: 40vh;
+    left: 38vw;
+    transform: translate3d(
+            calc(var(--scroll) * -16vw),
+            calc(var(--scroll) * 30vh),
+            0
+        )
+        rotateX(calc(var(--scroll) * 540deg))
+        rotateY(calc(var(--scroll) * -360deg))
+        scale(calc(0.7 + var(--scroll) * 1.2));
+    opacity: calc(0.45 + var(--scroll) * 0.2);
+}
+.morph-cube-7 {
+    --half: 45px;
+    width: 90px;
+    height: 90px;
+    top: 90vh;
+    left: 4vw;
+    transform: translate3d(
+            calc(var(--scroll) * 28vw),
+            calc(var(--scroll) * -78vh),
+            0
+        )
+        rotateX(calc(var(--scroll) * -540deg))
+        rotateY(calc(var(--scroll) * 360deg))
+        scale(calc(0.5 + var(--scroll) * 1));
+    opacity: 0.4;
+}
+.morph-cube-8 {
+    --half: 18px;
+    width: 36px;
+    height: 36px;
+    top: 70vh;
+    left: 65vw;
+    transform: translate3d(
+            calc(var(--scroll) * -18vw),
+            calc(var(--scroll) * -40vh),
+            0
+        )
+        rotateX(calc(var(--scroll) * 720deg))
+        rotateY(calc(var(--scroll) * 720deg))
+        scale(calc(1 + var(--scroll) * 0.4));
+    opacity: 0.6;
+}
+.morph-cube-9 {
+    --half: 32px;
+    width: 64px;
+    height: 64px;
+    top: 18vh;
+    left: 50vw;
+    transform: translate3d(
+            calc(var(--scroll) * 12vw),
+            calc(var(--scroll) * 60vh),
+            0
+        )
+        rotateX(calc(var(--scroll) * 360deg))
+        rotateY(calc(var(--scroll) * -540deg))
+        scale(calc(1.3 - var(--scroll) * 0.5));
+    opacity: 0.5;
+}
+.morph-cube-10 {
+    --half: 22px;
+    width: 44px;
+    height: 44px;
+    top: 95vh;
+    left: 75vw;
+    transform: translate3d(
+            calc(var(--scroll) * -32vw),
+            calc(var(--scroll) * -88vh),
+            0
+        )
+        rotateX(calc(var(--scroll) * 540deg))
+        rotateY(calc(var(--scroll) * -720deg))
+        scale(calc(0.6 + var(--scroll) * 0.8));
+    opacity: 0.5;
+}
+.morph-cube-11 {
+    --half: 38px;
+    width: 76px;
+    height: 76px;
+    top: 35vh;
+    left: 80vw;
+    transform: translate3d(
+            calc(var(--scroll) * -38vw),
+            calc(var(--scroll) * 38vh),
+            0
+        )
+        rotateX(calc(var(--scroll) * -360deg))
+        rotateY(calc(var(--scroll) * 360deg))
+        scale(calc(0.7 + var(--scroll) * 1.1));
+    opacity: 0.55;
+}
+.morph-cube-12 {
+    --half: 16px;
+    width: 32px;
+    height: 32px;
+    top: 6vh;
+    left: 32vw;
+    transform: translate3d(
+            calc(var(--scroll) * 22vw),
+            calc(var(--scroll) * 72vh),
+            0
+        )
+        rotateX(calc(var(--scroll) * 720deg))
+        rotateY(calc(var(--scroll) * 360deg))
+        scale(calc(1.4 - var(--scroll) * 0.7));
+    opacity: 0.5;
+}
+.morph-cube-13 {
+    --half: 28px;
+    width: 56px;
+    height: 56px;
+    top: 78vh;
+    left: 30vw;
+    transform: translate3d(
+            calc(var(--scroll) * -8vw),
+            calc(var(--scroll) * -56vh),
+            0
+        )
+        rotateX(calc(var(--scroll) * 420deg))
+        rotateY(calc(var(--scroll) * -540deg))
+        scale(calc(0.5 + var(--scroll) * 1));
+    opacity: calc(0.4 + var(--scroll) * 0.2);
+}
+.morph-cube-14 {
+    --half: 24px;
+    width: 48px;
+    height: 48px;
+    top: 25vh;
+    left: 22vw;
+    transform: translate3d(
+            calc(var(--scroll) * 14vw),
+            calc(var(--scroll) * 46vh),
+            0
+        )
+        rotateX(calc(var(--scroll) * -540deg))
+        rotateY(calc(var(--scroll) * 360deg))
+        rotateZ(calc(var(--scroll) * 180deg))
+        scale(calc(0.8 + var(--scroll) * 0.6));
+    opacity: 0.55;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .scroll-morph-field {
+        display: none !important;
+    }
+    .cube-float,
+    .atlas-float,
+    .atlas-orbit,
+    .atlas-marquee-track,
+    .atlas-marquee-slow {
+        animation: none !important;
+    }
+}
+
+/* Smaller / fewer cubes on mobile for performance (kept visible — same vibe) */
+@media (max-width: 640px) {
+    .morph-cube-7,
+    .morph-cube-10,
+    .morph-cube-11,
+    .morph-cube-13 {
+        display: none;
+    }
+    .morph-cube {
+        opacity: calc(var(--scroll, 0) * 0.6 + 0.35) !important;
+    }
+}
+
+/* ---- Section dividers ---- */
+.atlas-divider {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(212, 175, 55, 0.5),
+        rgba(0, 209, 255, 0.5),
+        transparent
+    );
+}
+
+/* ---- Scroll progress bar ---- */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(
+        90deg,
+        #d4af37 0%,
+        #a100ff 50%,
+        #00d1ff 100%
+    );
+    box-shadow:
+        0 0 12px rgba(161, 0, 255, 0.7),
+        0 0 24px rgba(0, 209, 255, 0.5);
+    z-index: 90;
+    transition: width 0.1s ease-out;
+}
+
+/* ---- Cursor glow (desktop only) ---- */
+.cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 380px;
+    height: 380px;
+    margin: -190px 0 0 -190px;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(
+        circle,
+        rgba(161, 0, 255, 0.16) 0%,
+        rgba(0, 209, 255, 0.08) 35%,
+        transparent 70%
+    );
+    mix-blend-mode: screen;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 0.4s ease;
+    opacity: 0;
+    border-radius: 50%;
+    will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+    .cursor-glow.active {
+        opacity: 1;
+    }
+}
+
+/* ---- Mobile character backdrop ---- */
+.char-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+.char-backdrop img {
+    position: absolute;
+    height: 100%;
+    width: auto;
+    max-width: none;
+    object-fit: cover;
+    mix-blend-mode: screen;
+    -webkit-mask-image: radial-gradient(
+        ellipse 70% 90% at center,
+        black 30%,
+        transparent 80%
+    );
+    mask-image: radial-gradient(
+        ellipse 70% 90% at center,
+        black 30%,
+        transparent 80%
+    );
+    opacity: 0.55;
+}
+
+/* ============================================================
+   HOLOGRAM FRAME — contained holographic projection of a character
+   Used both on desktop (cinematic anchor) and mobile (small inline)
+   ============================================================ */
+.holo-frame {
+    position: relative;
+    border: 1px solid rgba(0, 209, 255, 0.18);
+    background:
+        linear-gradient(180deg, rgba(9, 9, 9, 0.4), rgba(9, 9, 9, 0.7)),
+        radial-gradient(
+            ellipse at top,
+            rgba(0, 209, 255, 0.06),
+            transparent 60%
+        );
+    overflow: hidden;
+    isolation: isolate;
+    backdrop-filter: blur(6px);
+}
+.holo-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0, 209, 255, 0.08) 0px,
+        rgba(0, 209, 255, 0.08) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    pointer-events: none;
+    z-index: 3;
+}
+.holo-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(0, 209, 255, 0.18) 50%,
+        transparent 100%
+    );
+    height: 80px;
+    z-index: 4;
+    pointer-events: none;
+    animation: holo-sweep 5s linear infinite;
+}
+@keyframes holo-sweep {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(800%);
+    }
+}
+.holo-frame > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: screen;
+    -webkit-mask-image: radial-gradient(
+        ellipse 70% 90% at center,
+        black 45%,
+        transparent 85%
+    );
+    mask-image: radial-gradient(
+        ellipse 70% 90% at center,
+        black 45%,
+        transparent 85%
+    );
+    filter: contrast(1.05) saturate(1.05);
+    position: relative;
+    z-index: 1;
+}
+.holo-frame .holo-corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    color: #00d1ff;
+    z-index: 5;
+}
+.holo-frame .holo-corner.tl {
+    top: 8px;
+    left: 8px;
+    border-top: 1.5px solid;
+    border-left: 1.5px solid;
+}
+.holo-frame .holo-corner.tr {
+    top: 8px;
+    right: 8px;
+    border-top: 1.5px solid;
+    border-right: 1.5px solid;
+}
+.holo-frame .holo-corner.bl {
+    bottom: 8px;
+    left: 8px;
+    border-bottom: 1.5px solid;
+    border-left: 1.5px solid;
+}
+.holo-frame .holo-corner.br {
+    bottom: 8px;
+    right: 8px;
+    border-bottom: 1.5px solid;
+    border-right: 1.5px solid;
+}
+.holo-frame .holo-tag {
+    position: absolute;
+    top: 12px;
+    left: 32px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    z-index: 6;
+    padding: 3px 8px;
+    background: rgba(0, 0, 0, 0.6);
+}
+.holo-frame .holo-id {
+    position: absolute;
+    bottom: 12px;
+    right: 32px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    z-index: 6;
+    padding: 3px 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: rgba(255, 255, 255, 0.7);
+}
+.holo-frame .holo-status {
+    position: absolute;
+    bottom: 12px;
+    left: 32px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255, 255, 255, 0.6);
+    padding: 3px 8px;
+    background: rgba(0, 0, 0, 0.6);
+}
+.holo-frame .holo-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: #00d1ff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00d1ff;
+    animation: atlas-blink 1.6s infinite;
+}
+/* color variants */
+.holo-frame.tint-blue {
+    border-color: rgba(0, 209, 255, 0.28);
+}
+.holo-frame.tint-purple {
+    border-color: rgba(161, 0, 255, 0.32);
+}
+.holo-frame.tint-purple::after {
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(161, 0, 255, 0.22) 50%,
+        transparent 100%
+    );
+}
+.holo-frame.tint-purple .holo-corner,
+.holo-frame.tint-purple .holo-tag {
+    color: #a100ff;
+}
+.holo-frame.tint-red {
+    border-color: rgba(255, 59, 48, 0.32);
+}
+.holo-frame.tint-red::after {
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(255, 59, 48, 0.22) 50%,
+        transparent 100%
+    );
+}
+.holo-frame.tint-red .holo-corner,
+.holo-frame.tint-red .holo-tag {
+    color: #ff3b30;
+}
+.holo-frame.tint-gold {
+    border-color: rgba(212, 175, 55, 0.32);
+}
+.holo-frame.tint-gold::after {
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(212, 175, 55, 0.22) 50%,
+        transparent 100%
+    );
+}
+.holo-frame.tint-gold .holo-corner,
+.holo-frame.tint-gold .holo-tag {
+    color: #d4af37;
+}
+.holo-frame.tint-blue .holo-status::before {
+    background: #00d1ff;
+    box-shadow: 0 0 10px #00d1ff;
+}
+
+/* ============================================================
+   CUBE SYSTEM — floating shape-shifting cubes (CSS 3D)
+   ============================================================ */
+.cube-scene {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    perspective: 800px;
+    transform-style: preserve-3d;
+    pointer-events: none;
+}
+.cube {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: cube-spin 18s infinite linear;
+}
+@keyframes cube-spin {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    }
+    100% {
+        transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg);
+    }
+}
+.cube .face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 1px solid;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(2px);
+}
+.cube .face.front {
+    transform: translateZ(40px);
+}
+.cube .face.back {
+    transform: rotateY(180deg) translateZ(40px);
+}
+.cube .face.right {
+    transform: rotateY(90deg) translateZ(40px);
+}
+.cube .face.left {
+    transform: rotateY(-90deg) translateZ(40px);
+}
+.cube .face.top {
+    transform: rotateX(90deg) translateZ(40px);
+}
+.cube .face.bottom {
+    transform: rotateX(-90deg) translateZ(40px);
+}
+.cube.tint-cyan .face {
+    border-color: rgba(0, 209, 255, 0.5);
+    box-shadow:
+        inset 0 0 12px rgba(0, 209, 255, 0.15),
+        0 0 10px rgba(0, 209, 255, 0.2);
+}
+.cube.tint-purple .face {
+    border-color: rgba(161, 0, 255, 0.55);
+    box-shadow:
+        inset 0 0 12px rgba(161, 0, 255, 0.18),
+        0 0 10px rgba(161, 0, 255, 0.25);
+}
+.cube.tint-gold .face {
+    border-color: rgba(212, 175, 55, 0.55);
+    box-shadow:
+        inset 0 0 12px rgba(212, 175, 55, 0.18),
+        0 0 10px rgba(212, 175, 55, 0.25);
+}
+.cube.tint-red .face {
+    border-color: rgba(255, 59, 48, 0.55);
+    box-shadow:
+        inset 0 0 12px rgba(255, 59, 48, 0.18),
+        0 0 10px rgba(255, 59, 48, 0.25);
+}
+.cube-float {
+    animation: cube-float 9s ease-in-out infinite;
+}
+@keyframes cube-float {
+    0%,
+    100% {
+        transform: translateY(0) translateX(0);
+    }
+    50% {
+        transform: translateY(-20px) translateX(10px);
+    }
+}
+
+/* Solid mini-cube for inline UI accents */
+.cube-mini {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    background: currentColor;
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px currentColor;
+    margin: 0 4px;
+}
+
+/* ============================================================
+   ANIMATED BORDER — premium gradient running around a card
+   ============================================================ */
+.holo-card {
+    position: relative;
+    background: linear-gradient(180deg, rgba(17, 17, 17, 0.92), rgba(9, 9, 9, 0.95));
+    border-radius: 14px;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.holo-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    padding: 1px;
+    background: conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(0, 209, 255, 0) 0deg,
+        rgba(0, 209, 255, 0.55) 60deg,
+        rgba(161, 0, 255, 0.55) 140deg,
+        rgba(212, 175, 55, 0.55) 220deg,
+        rgba(0, 209, 255, 0) 360deg
+    );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: holo-spin 8s linear infinite;
+    z-index: 0;
+    opacity: 0.5;
+    transition: opacity 0.45s ease;
+}
+.holo-card:hover::before {
+    opacity: 1;
+}
+.holo-card:hover {
+    transform: translateY(-6px);
+}
+@keyframes holo-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+.holo-card-gold::before {
+    background: conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(212, 175, 55, 0) 0deg,
+        rgba(212, 175, 55, 0.65) 60deg,
+        rgba(255, 215, 100, 0.65) 140deg,
+        rgba(161, 0, 255, 0.4) 240deg,
+        rgba(212, 175, 55, 0) 360deg
+    );
+}
+.holo-card-red::before {
+    background: conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(255, 59, 48, 0) 0deg,
+        rgba(255, 59, 48, 0.65) 60deg,
+        rgba(212, 175, 55, 0.5) 200deg,
+        rgba(255, 59, 48, 0) 360deg
+    );
+}
+.holo-card-purple::before {
+    background: conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(161, 0, 255, 0) 0deg,
+        rgba(161, 0, 255, 0.65) 60deg,
+        rgba(0, 209, 255, 0.5) 200deg,
+        rgba(161, 0, 255, 0) 360deg
+    );
+}
+
+/* shimmering price text */
+.price-shimmer {
+    background: linear-gradient(
+        90deg,
+        rgba(245, 245, 245, 0.5) 0%,
+        rgba(245, 245, 245, 1) 50%,
+        rgba(245, 245, 245, 0.5) 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: atlas-shine 3s linear infinite;
+}
+
+/* Improved body readability */
+body {
+    font-feature-settings:
+        "ss01",
+        "cv01",
+        "kern";
+    text-rendering: optimizeLegibility;
+    line-height: 1.55;
+}
+
+/* Anchor scroll-margin so anchored sections don't hide under nav */
+section[id] {
+    scroll-margin-top: 80px;
+}
+
+/* Glow-text helper */
+.glow-text-gold {
+    text-shadow:
+        0 0 14px rgba(212, 175, 55, 0.55),
+        0 0 36px rgba(212, 175, 55, 0.2);
+}
+.glow-text-blue {
+    text-shadow:
+        0 0 14px rgba(0, 209, 255, 0.55),
+        0 0 36px rgba(0, 209, 255, 0.2);
+}
+.glow-text-red {
+    text-shadow:
+        0 0 14px rgba(255, 59, 48, 0.55),
+        0 0 36px rgba(255, 59, 48, 0.2);
+}
+
+/* Section panel with neon edge — used for content overlays on mobile */
+.mobile-content-panel {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(
+        180deg,
+        rgba(9, 9, 9, 0.55) 0%,
+        rgba(9, 9, 9, 0.82) 60%,
+        rgba(9, 9, 9, 0.95) 100%
+    );
+}
+
+/* Underline accent */
+.accent-underline {
+    position: relative;
+    display: inline-block;
+}
+.accent-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        currentColor,
+        transparent
+    );
+    opacity: 0.6;
+}

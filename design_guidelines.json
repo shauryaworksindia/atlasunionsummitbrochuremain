@@ -1,0 +1,165 @@
+{
+  "theme": "dark",
+  "archetype": "Cyberpunk Luxury (Archetype 7: Electric & Neon + Archetype 5: Jewel & Luxury)",
+  "global_styles": {
+    "background_primary": "#090909",
+    "background_secondary": "#111111",
+    "text_primary": "#F5F5F5",
+    "text_secondary": "#A3A3A3",
+    "surface": "bg-[#111111]/80 backdrop-blur-2xl border border-white/5",
+    "glow_effect": "shadow-[0_0_30px_rgba(255,255,255,0.05)]",
+    "scanlines": "bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:100%_4px]"
+  },
+  "colors": {
+    "atlas_gold": "#D4AF37",
+    "cyber_purple": "#A100FF",
+    "tech_blue": "#00D1FF",
+    "redline_red": "#FF3B30",
+    "atlas_gold_glow": "rgba(212, 175, 55, 0.5)",
+    "cyber_purple_glow": "rgba(161, 0, 255, 0.5)",
+    "tech_blue_glow": "rgba(0, 209, 255, 0.5)",
+    "redline_red_glow": "rgba(255, 59, 48, 0.5)"
+  },
+  "typography": {
+    "headings": {
+      "family": "Unbounded, sans-serif",
+      "weight": "800",
+      "tracking": "tracking-tighter",
+      "usage": "H1, H2, massive impact text. Cinematic feel."
+    },
+    "body": {
+      "family": "Manrope, sans-serif",
+      "weight": "400",
+      "tracking": "tracking-normal",
+      "usage": "Paragraphs, descriptions, standard UI text."
+    },
+    "mono": {
+      "family": "JetBrains Mono, monospace",
+      "weight": "500",
+      "tracking": "tracking-[0.2em]",
+      "usage": "HUD elements, data overlays, tactical interfaces, operation countdowns."
+    }
+  },
+  "assets_and_images": {
+    "logo": "https://customer-assets.emergentagent.com/job_d597ad29-0056-43d3-adcc-68bd9556e72b/artifacts/gghus6ut_WhatsApp%20Image%202026-05-01%20at%2021.17.06.jpeg",
+    "characters": {
+      "purple_mage": {
+        "url": "https://customer-assets.emergentagent.com/job_d597ad29-0056-43d3-adcc-68bd9556e72b/artifacts/2z1z1lx0_image.png",
+        "assigned_section": "Hero Section",
+        "glow_color": "#A100FF"
+      },
+      "blue_knight": {
+        "url": "https://customer-assets.emergentagent.com/job_d597ad29-0056-43d3-adcc-68bd9556e72b/artifacts/1o97es6i_WhatsApp%20Image%202026-05-14%20at%2019.53.34%20%281%29.jpeg",
+        "assigned_section": "Atlas Simulation Corps",
+        "glow_color": "#00D1FF"
+      },
+      "orange_ninja": {
+        "url": "https://customer-assets.emergentagent.com/job_d597ad29-0056-43d3-adcc-68bd9556e72b/artifacts/fgn1w53o_WhatsApp%20Image%202026-05-14%20at%2019.53.34%20%282%29.jpeg",
+        "assigned_section": "Operation Redline",
+        "glow_color": "#FF3B30"
+      },
+      "mnemosa_guitar": {
+        "url": "https://customer-assets.emergentagent.com/job_d597ad29-0056-43d3-adcc-68bd9556e72b/artifacts/nqdxvogf_WhatsApp%20Image%202026-05-14%20at%2019.53.34.jpeg",
+        "assigned_section": "Redline HQ / Experience Zones",
+        "glow_color": "#D4AF37"
+      }
+    },
+    "image_treatment_rules": {
+      "blend_mode": "mix-blend-lighten or mix-blend-screen for dark backgrounds",
+      "masks": "[mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_75%)] to fade hard edges",
+      "glow": "Use drop-shadow with character-specific glow color (e.g., drop-shadow-[0_0_20px_rgba(0,209,255,0.4)])",
+      "vignette": "Always overlay a radial gradient bg-black/40 from the edges to ensure text contrast"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Massive scale and tension. E1 Strategy: Asymmetrical Bento Grids for data, Full-bleed cinematic sweeps for heroes.",
+    "paddings": "py-24 md:py-32 for sections to give breathing room. Inner bento padding p-8 md:p-12.",
+    "grids": "Use 'Tetris' grid logic. span-full for cinematic images, span-4 for technical/data overlays."
+  },
+  "motion_and_interactions": {
+    "scroll": "MUST use Lenis (react-lenis) for heavy momentum scrolling to feel premium.",
+    "reveal": "Framer Motion staggered Y-axis reveals. Text should rise up from hidden overflow-hidden spans.",
+    "microinteractions": {
+      "buttons": "Hovering buttons triggers a 'Tracing Beam' or glowing outline effect using CSS or framer motion.",
+      "cards": "Subtle 3D tilt or border-glow intensity increase on hover.",
+      "parallax": "Background elements (grids, particles) move at 0.5x scroll speed. Foreground characters move at 1.1x."
+    },
+    "cyber_effects": {
+      "glitch": "CSS keyframe glitch effects on H1s periodically.",
+      "hud_overlay": "Blinking opacity on tactical grid crosses/markers."
+    }
+  },
+  "components_and_surfaces": {
+    "buttons": {
+      "primary": "bg-transparent border border-[#00D1FF] text-[#00D1FF] hover:bg-[#00D1FF] hover:text-[#090909] transition-all shadow-[0_0_15px_rgba(0,209,255,0.4)] uppercase tracking-wider font-mono",
+      "secondary": "bg-[#D4AF37] text-[#090909] hover:bg-[#F5F5F5] transition-all uppercase tracking-wider font-bold shadow-[0_0_15px_rgba(212,175,55,0.4)]",
+      "alert": "bg-[#FF3B30]/10 border border-[#FF3B30] text-[#FF3B30] animate-pulse uppercase tracking-widest font-mono"
+    },
+    "surfaces": {
+      "tactical_card": "bg-[#090909]/60 backdrop-blur-xl border border-white/5 border-l-[#00D1FF] border-l-2 relative overflow-hidden",
+      "bento_box": "bg-[#111111] rounded-2xl border border-white/5 p-8 relative isolate"
+    }
+  },
+  "sections_layout": {
+    "1_loading_screen": {
+      "design": "Full screen #090909. Centered ATLAS logo. Cyberpunk glitch transition to reveal Hero. 'INITIALIZING ATLAS PROTOCOL...' in JetBrains Mono.",
+      "animations": "Opacity fade out after 2 seconds. Glitch."
+    },
+    "2_hero": {
+      "content": "H1: 'ATLAS UNION SUMMIT 2026'. Sub: 'This is Where It Begins.' Buttons: 'Apply as Delegate', 'Join Secretariat'.",
+      "visuals": "Purple Mage character blended on right. Particles moving. Soundwave SVG overlay. Grid map background.",
+      "links": "Delegate -> https://www.auvreoglobal.com/, Secretariat -> Google Form."
+    },
+    "3_delegate_fee": {
+      "layout": "Bento Grid (Control Room Mode). Dense, tactical presentation.",
+      "visuals": "Subtle #00D1FF glowing borders on cards.",
+      "highlight": "ONLINE EXPERIENCE (UNGA, AIPPM) must be massive, text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] to-[#A100FF]. 'FREE' flashing text."
+    },
+    "4_subsidized_access": {
+      "layout": "Minimalist, luxury section. High typography contrast. Left-aligned text, right-aligned abstract glowing orb (CSS).",
+      "feel": "Exclusive scholarship vibe."
+    },
+    "5_modern_vaidya": {
+      "visuals": "Cyber Healthcare UI. Medical cross motifs. Holographic anatomy vibes (can be done via CSS wireframe spheres).",
+      "color_theme": "#00D1FF (Tech Blue) dominant.",
+      "content": "'India's First Modern Vaidya Council', AI diagnostics text overlays."
+    },
+    "6_atlas_simulation_corps": {
+      "visuals": "Blue Knight character on left with mix-blend-lighten. Operation maps, classified stamps in Red, tactical crosshairs.",
+      "color_theme": "Dark + #00D1FF + #F5F5F5 text.",
+      "content": "WHO officers, intelligence analysts, cybersecurity chiefs."
+    },
+    "7_operation_redline": {
+      "visuals": "INSANE cyber crisis feel. Orange Ninja character. Dominant #FF3B30 color. Emergency screens, military map overlays, hacked broadcast text ('SYSTEM COMPROMISED' marquee).",
+      "animations": "Red flashing borders, scanlines."
+    },
+    "8_redline_hq": {
+      "layout": "Esports operations bunker showcase. Mnemosa with guitar character.",
+      "content": "PS5 setups, Redline Refuel, hydration, music. Tags: [RELAX], [REFUEL], [OPERATE].",
+      "feel": "Cyber-lounge, neon-lit."
+    },
+    "9_partners": {
+      "layout": "react-fast-marquee. 'Kinetic Texture' style.",
+      "content": "AIESEC, ThinkEdges, Wow Momo, Go Veggies Café, Writistic Studios. Massive 'GLOBAL ENERGY EXPERIENCE PARTNER DISCUSSIONS ACTIVE' in font-mono stroke text."
+    },
+    "10_experience_zones": {
+      "layout": "Tetris grid. Different card heights.",
+      "content": "Gaming/VR, Anime Art Station, Media Warfare, Crisis Injects. High contrast imagery/icons."
+    },
+    "11_final_cta": {
+      "layout": "Cinematic massive text. 'Delhi Circuit Isn't Ready.' fading to 'ATLAS UNION SUMMIT 2026 — This is Where It Begins.'",
+      "visuals": "Vignette, glowing ATLAS logo in background. Dual CTAs centered."
+    }
+  },
+  "testing": {
+    "requirements": "All interactive elements (buttons, external links) MUST have robust data-testid attributes (e.g., data-testid='hero-apply-delegate-btn')."
+  },
+  "instructions_to_main_agent": [
+    "Use standard pure HTML/Tailwind for structural layout—do not over-rely on Shadcn for high-customization structural sections.",
+    "Ensure all fonts (Unbounded, Manrope, JetBrains Mono) are imported via Google Fonts in index.html or root layout.",
+    "Implement Lenis for smooth scrolling.",
+    "Characters MUST NOT look like pasted rectangles. Use the specified mask-image and mix-blend-mode properties to integrate them into the cyber environment.",
+    "Never use purely white backgrounds. Strictly #090909 and #111111.",
+    "Implement Lucide React icons for tactical HUD elements (crosshairs, targets, network nodes)."
+  ]
+}
